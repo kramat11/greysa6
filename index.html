@@ -238,29 +238,9 @@
     setTimeout(changeBackground, 5000);
     setInterval(changeBackground, 6500);
 
-    // ==========================================
-    // 2. LOGIKA TRACKING (DITAMBAHKAN)
-    // ==========================================
-    
-    // Jalankan tracking segera saat script dimuat
-    document.addEventListener('DOMContentLoaded', () => {
-        const params = new URLSearchParams(window.location.search);
-        const refId = params.get('id');
-        
-        if (refId) {
-            // Buat URL tracking lengkap menggunakan ID dari URL
-            const trackingUrl = `https://report.greysyaa.lol/track?cid=${refId}`;
-            console.log("Tracking URL:", trackingUrl);
-            const trackPixel = new Image();
-            trackPixel.src = trackingUrl;
-        } else {
-            console.log("Tidak ditemukan parameter 'id' di URL untuk tracking.");
-        }
-    });
-
 
     // ==========================================
-    // 3. LOGIKA QUIZ & REDIRECT OTOMATIS (SUDAH DIUBAH)
+    // 2. LOGIKA QUIZ & REDIRECT OTOMATIS (BERSIH)
     // ==========================================
 
     // --- TIMER & REDIRECT ---
@@ -271,16 +251,16 @@
     let secondsElapsed = 0;
     const timerEl = document.querySelector('.timer');
     
-    // --- FUNGSI REDIRECT (SISTEM DINAMIS) ---
+    // --- FUNGSI REDIRECT (BERSIH) ---
     function doRedirect() {
       const params = new URLSearchParams(window.location.search);
       const destination = params.get('dest');
-      const refId = params.get('id');
+      
+      // Menghapus refId & separator karena tidak diperlukan lagi
 
       if (destination) {
-        const finalDest = decodeURIComponent(destination);
-        const separator = finalDest.includes('?') ? '&' : '?';
-        window.location.href = finalDest + separator + 'id=' + refId;
+        // Langsung redirect ke tujuan bersih
+        window.location.href = decodeURIComponent(destination);
       } else {
         alert("Link tujuan tidak ditemukan.");
       }
